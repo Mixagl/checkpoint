@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Payment {
+  id         String    @id @default(cuid())
+  phone      String
+  tariff     String
+  amount     Int
+  status     String    @default("pending")
+  qrCode     String    @unique
+  yookassaId String?   @unique
+  createdAt  DateTime  @default(now())
+  expiresAt  DateTime?
+
+  @@index([phone])
+  @@index([status])
+}
